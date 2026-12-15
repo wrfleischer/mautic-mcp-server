@@ -1,0 +1,6 @@
+# Echte Zugangsdaten nie einchecken
+config.php
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

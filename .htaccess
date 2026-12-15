@@ -1,0 +1,23 @@
+# Mautic-MCP-Server
+# Liegt im Webordner von Mautic (z. B. mautic.example.com/mcp-mautic/).
+# Die .htaccess von Mautic sperrt alle fremden PHP-Dateien.
+# Diese Ausnahme erlaubt NUR die index.php in diesem Ordner.
+# Sie steht hier und nicht in der Mautic-.htaccess, damit Mautic-Updates sie nicht überschreiben.
+<FilesMatch "^index\.php$">
+    Require all granted
+</FilesMatch>
+
+# config.php und Anleitungen bleiben gesperrt.
+<FilesMatch "^(config\.php|.*\.md)$">
+    Require all denied
+</FilesMatch>
+
+DirectoryIndex index.php
+Options -Indexes
+
+# Authorization-Header an PHP weiterreichen (für "Bearer"-Token, optional)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>

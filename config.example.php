@@ -12,7 +12,7 @@ return [
     // Adresse deiner Mautic-Installation (ohne /api am Ende)
     'mautic_url' => 'https://mautic.example.com',
 
-    // Mautic-Benutzer für die API (Empfehlung: eigener Benutzer "claude-api")
+    // Mautic-Benutzer für die API (Empfehlung: eigener Benutzer "ki-api")
     'mautic_username' => '',
     'mautic_password' => '',
 

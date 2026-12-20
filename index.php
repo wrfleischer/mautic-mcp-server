@@ -2,11 +2,11 @@
 /**
  * Mautic MCP-Server (Streamable HTTP, zustandslos)
  *
- * Verbindet Claude (oder andere MCP-Clients) über die REST-API mit Mautic.
+ * Verbindet KI-Assistenten (MCP-Clients wie Claude, ChatGPT u. a.) über die REST-API mit Mautic.
  * Kein Plugin, kein Composer, kein SSH nötig: eine PHP-Datei auf beliebigem
  * PHP-Webspace (curl + json). Anmeldung an Mautic per HTTP Basic Auth.
  *
- * Version 1.1.0
+ * Version 1.1.1
  */
 
 declare(strict_types=1);
@@ -19,7 +19,7 @@ if (!function_exists('array_is_list')) {
 }
 
 const SERVER_NAME    = 'mautic';
-const SERVER_VERSION = '1.1.0';
+const SERVER_VERSION = '1.1.1';
 const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 
 @set_time_limit(180);
@@ -699,7 +699,7 @@ function tool_registry(array $cfg): array
             'handler' => function (MauticClient $c, array $a) {
                 $d = (int)$a['delta'];
                 $op = $d >= 0 ? 'plus' : 'minus';
-                $body = isset($a['reason']) ? ['eventName' => (string)$a['reason'], 'actionName' => 'Claude'] : null;
+                $body = isset($a['reason']) ? ['eventName' => (string)$a['reason'], 'actionName' => 'KI-Assistent'] : null;
                 $c->request('POST', '/api/contacts/' . (int)$a['contactId'] . "/points/$op/" . abs($d), [], $body);
                 return ['ok' => true];
             },
@@ -1125,7 +1125,7 @@ function tool_registry(array $cfg): array
                 if ($list) {
                     $cid = (int)$list[0]['id'];
                 } else {
-                    $new = $c->request('POST', '/api/contacts/new', [], ['email' => $to, 'firstname' => 'Test', 'lastname' => 'Empfänger', 'tags' => ['claude-test']]);
+                    $new = $c->request('POST', '/api/contacts/new', [], ['email' => $to, 'firstname' => 'Test', 'lastname' => 'Empfänger', 'tags' => ['mcp-test']]);
                     $cid = (int)($new['contact']['id'] ?? 0);
                 }
                 try {

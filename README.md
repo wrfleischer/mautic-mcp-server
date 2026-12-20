@@ -1,8 +1,8 @@
 # Mautic-MCP-Server
 
-Ein [MCP-Server](https://modelcontextprotocol.io/) in einer einzigen PHP-Datei, der Claude und andere KI-Assistenten mit [Mautic](https://www.mautic.org/) verbindet. 30 Werkzeuge für Kontakte, Segmente, E-Mails, Kampagnen, Lead Scoring und Auswertungen, mit Sicherheitsregeln: Versand und Löschen sind standardmäßig aus, Kampagnen entstehen immer unveröffentlicht.
+Ein [MCP-Server](https://modelcontextprotocol.io/) in einer einzigen PHP-Datei, der KI-Assistenten wie Claude, ChatGPT oder andere MCP-fähige Programme mit [Mautic](https://www.mautic.org/) verbindet. 30 Werkzeuge für Kontakte, Segmente, E-Mails, Kampagnen, Lead Scoring und Auswertungen, mit Sicherheitsregeln: Versand und Löschen sind standardmäßig aus, Kampagnen entstehen immer unveröffentlicht.
 
-Version 1.1.0 · getestet mit Mautic 7
+Version 1.1.1 · getestet mit Mautic 7
 
 ## Installation ohne SSH
 
@@ -19,8 +19,8 @@ Speichern.
 
 ### 2. Eigenen Benutzer anlegen
 
-Zahnrad → Benutzer → Neu, z. B. `claude-api` mit eigenem, starkem Passwort.
-Als Rolle "Administrator" wählen, oder eine eigene Rolle mit den Rechten, die Claude haben soll.
+Zahnrad → Benutzer → Neu, z. B. `ki-api` mit eigenem, starkem Passwort.
+Als Rolle "Administrator" wählen, oder eine eigene Rolle mit den Rechten, die der KI-Assistent haben soll.
 
 ### 3. Dateien hochladen
 
@@ -39,23 +39,29 @@ Mautic-Datei, damit ein Mautic-Update sie nicht überschreibt.
 - `mautic_url`: Adresse deiner Mautic-Installation, ohne `/api` am Ende.
 - `mautic_username` / `mautic_password`: der Benutzer aus Schritt 2.
 - `test_recipient`: deine eigene E-Mail-Adresse. Testmails gehen ausschließlich dorthin.
-- `allow_send`: steht auf `false`. Setze es auf `true`, wenn Claude E-Mails selbst
-  versenden darf. Sonst legt Claude nur Entwürfe an.
+- `allow_send`: steht auf `false`. Setze es auf `true`, wenn der KI-Assistent E-Mails selbst
+  versenden darf. Sonst legt er nur Entwürfe an.
 - `allow_delete`: steht auf `false`.
 
 ### 5. Testen
 
 Im Browser geht das nicht, weil der Server nur POST annimmt. Am einfachsten richtest du
-gleich den Connector in Claude ein (Schritt 6) und bittest Claude um einen
+gleich den Server in deinem KI-Assistenten ein (Schritt 6) und bittest ihn um einen
 "Mautic-Überblick". Wenn das nicht klappt, findest du unten unter "Häufige Fehler" die
 Ursache.
 
-### 6. In Claude eintragen
+### 6. In deinen KI-Assistenten eintragen
 
-Einstellungen → Connectors → Benutzerdefinierten Connector hinzufügen
+Der Server spricht das offene Model Context Protocol (MCP) über HTTP. Jeder KI-Assistent, der entfernte MCP-Server ("Remote MCP", "Streamable HTTP") einbinden kann, lässt sich damit verbinden, zum Beispiel Claude, ChatGPT, Cursor oder VS Code. Die Adresse ist immer dieselbe:
+
+    https://mautic.example.com/mcp-mautic/?key=DEIN_SCHLUESSEL
+
+Beispiel Claude: Einstellungen → Connectors → Benutzerdefinierten Connector hinzufügen
 - Name: Mautic
-- URL: `https://mautic.example.com/mcp-mautic/?key=DEIN_SCHLUESSEL`
+- URL: siehe oben
 - OAuth-Felder leer lassen
+
+Bei anderen Assistenten heißt der Menüpunkt meist "Connector", "MCP-Server" oder "Tools". Programme, die nur lokale MCP-Server starten können, lassen sich über eine Brücke wie [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) anbinden (`npx mcp-remote "URL"`). Getestet ist bisher die Nutzung mit Claude.
 
 Die URL ist das Passwort. Gib sie nicht weiter. Wenn sie doch nach außen gelangt, ändere den `access_key`.
 
